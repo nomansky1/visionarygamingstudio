@@ -105,6 +105,9 @@ h3 { font: 600 1.06rem/1.35 var(--sans); color: var(--silver); margin: 0 0 6px; 
 .store:hover { color: #fff; border-color: #fff; background: #0e0e10; }
 .store-sm { min-height: 46px; padding: 6px 16px 6px 12px; font-size: 1rem; }
 .store-sm svg { width: 21px; height: 21px; }
+/* A store that is not open yet: the badge's shape, without the badge's promise. */
+.store-soon, .store-soon:hover { color: var(--muted); background: transparent; border-color: var(--line); cursor: default; }
+.store-soon svg { opacity: .5; }
 
 /* ── header ────────────────────────────────────────────────────────────── */
 .top {
