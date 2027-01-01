@@ -1,7 +1,4 @@
-// visionarygamingstudio.com: three small jobs, none of which the page needs in order to be read.
-//   1. a slow field of voxel stars behind the page (the emblem's violet, teal and silver)
-//   2. the hero phone plays only while it is on screen
-//   3. after the LEVIATHAN sign-up posts and comes back, say so instead of showing the form again
+// The release notes, store links and media work without JavaScript.
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -53,18 +50,21 @@
     }
   }
 
-  // 2. the hero phone ------------------------------------------------------------------------------
-  var v = document.querySelector('.handset video');
-  if (v) {
-    if (still) { v.removeAttribute('autoplay'); v.pause(); }
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-          else v.pause();
+  // Start a preview only when visible. Keep the native controls and respect manual pauses.
+  if (!still && 'IntersectionObserver' in window) {
+    document.querySelectorAll('.handset video').forEach(function (video) {
+      var resume = true;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.intersectionRatio >= 0.25) {
+            if (resume && video.paused) video.play().catch(function () {});
+          } else if (video.played.length) {
+            resume = !video.paused;
+            video.pause();
+          }
         });
-      }).observe(v);
-    }
+      }, { threshold: 0.25 }).observe(video);
+    });
   }
 
   // 3. back from the sign-up -------------------------------------------------------------------------
@@ -72,4 +72,36 @@
     var f = document.querySelector('.notify'), j = document.getElementById('joined');
     if (f && j) { f.hidden = true; j.hidden = false; }
   }
+
+  // Each gallery stays within one game and labels previews separately from released footage.
+  var viewer = document.querySelector('.viewer');
+  if (!viewer || !viewer.showModal) return;
+  var photo = viewer.querySelector('img'), caption = viewer.querySelector('#shot-name');
+  var shots, index, label;
+  function showShot(i) {
+    index = (i + shots.length) % shots.length;
+    var link = shots[index];
+    photo.src = link.href;
+    photo.alt = link.querySelector('img').alt;
+    caption.textContent = label + ' · ' + link.textContent;
+  }
+  document.querySelectorAll('.thumbs a').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      shots = Array.from(link.parentElement.querySelectorAll('a'));
+      label = link.closest('.shots').querySelector('.label').textContent;
+      showShot(shots.indexOf(link));
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', function (event) {
+    var step = event.target.dataset.step;
+    if (step) showShot(index + Number(step));
+    else if (event.target === viewer || event.target.matches('button')) viewer.close();
+  });
+  viewer.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft') showShot(index - 1);
+    if (event.key === 'ArrowRight') showShot(index + 1);
+  });
 })();
