@@ -51,9 +51,9 @@
   }
 
   // Links still open the movies directly if scripting is unavailable.
-  var player = document.getElementById('voxkart-player');
-  if (player) {
-    var clips = document.querySelectorAll('.clips a');
+  document.querySelectorAll('.reel').forEach(function (reel) {
+    var player = reel.querySelector('video');
+    var clips = reel.querySelectorAll('.clips a');
     clips.forEach(function (clip) {
       clip.addEventListener('click', function (event) {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -61,7 +61,7 @@
         if (player.src !== clip.href) {
           clips.forEach(function (link) { link.removeAttribute('aria-current'); });
           clip.setAttribute('aria-current', 'true');
-          player.setAttribute('aria-label', 'VoxKart · ' + clip.querySelector('strong').textContent);
+          player.setAttribute('aria-label', reel.dataset.title + ' · ' + clip.querySelector('strong').textContent);
           player.setAttribute('aria-describedby', clip.querySelector('[id]').id);
           player.poster = clip.querySelector('img').src;
           player.src = clip.href;
@@ -70,12 +70,12 @@
         player.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       });
     });
-  }
+  });
 
   // Wait for scrolling to settle and play one silent preview at a time.
   if ('IntersectionObserver' in window) {
     var autoplay = !still && !(navigator.connection && navigator.connection.saveData);
-    var previews = Array.from(document.querySelectorAll('.handset video, #voxkart-player'));
+    var previews = Array.from(document.querySelectorAll('.reel video'));
     var visible = new Set(), paused = new Set(), timer;
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -114,36 +114,4 @@
     var f = document.querySelector('.notify'), j = document.getElementById('joined');
     if (f && j) { f.hidden = true; j.hidden = false; }
   }
-
-  // Each gallery stays within one game and labels previews separately from released footage.
-  var viewer = document.querySelector('.viewer');
-  if (!viewer || !viewer.showModal) return;
-  var photo = viewer.querySelector('img'), caption = viewer.querySelector('#shot-name');
-  var shots, index, label;
-  function showShot(i) {
-    index = (i + shots.length) % shots.length;
-    var link = shots[index];
-    photo.src = link.href;
-    photo.alt = link.querySelector('img').alt;
-    caption.textContent = label + ' · ' + link.textContent;
-  }
-  document.querySelectorAll('.thumbs a').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      shots = Array.from(link.parentElement.querySelectorAll('a'));
-      label = link.closest('.shots').querySelector('.label').textContent;
-      showShot(shots.indexOf(link));
-      viewer.showModal();
-    });
-  });
-  viewer.addEventListener('click', function (event) {
-    var step = event.target.dataset.step;
-    if (step) showShot(index + Number(step));
-    else if (event.target === viewer || event.target.matches('button')) viewer.close();
-  });
-  viewer.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowLeft') showShot(index - 1);
-    if (event.key === 'ArrowRight') showShot(index + 1);
-  });
 })();

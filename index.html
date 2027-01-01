@@ -130,7 +130,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Rajdhani:wght@500;600;700&display=swap">
 <link rel="preload" as="image" href="/assets/web/vgs-logo.webp">
-<link rel="stylesheet" href="/css/site.css?v=7">
+<link rel="stylesheet" href="/css/site.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -166,12 +166,12 @@
           <span class="formats">Steam Early Access &middot; iOS &middot; Android</span>
           <span aria-hidden="true" class="watch">Gameplay</span>
         </a>
-        <a href="#leviathan" class="sleeve dive" aria-label="Leviathan 2.0 for iOS and version 2.1 preview">
+        <a href="#leviathan" class="sleeve dive" aria-label="Leviathan 2.1 gameplay preview and download for iOS">
           <span class="spine">VGS-002</span>
-          <img class="cover" src="/assets/web/leviathan-21-grimjaw.webp" width="1120" height="630" alt="">
+          <img class="cover" src="/assets/web/leviathan/bellmaw.jpg" width="1024" height="576" alt="">
           <img class="wordmark" src="/assets/web/leviathan-logo.webp" width="900" height="502" alt="Leviathan">
           <span class="formats">2.0 on iOS &middot; 2.1 preview</span>
-          <span aria-hidden="true" class="jump">↘</span>
+          <span aria-hidden="true" class="watch">2.1 Gameplay</span>
         </a>
       </nav>
     </div>
@@ -187,7 +187,7 @@
           <h3 class="label" id="clips-title">Gameplay videos</h3>
           <a href="#voxkart-stores">Get VoxKart <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="reel">
+        <div class="reel" data-title="VoxKart">
           <video id="voxkart-player" width="1280" height="720" controls muted playsinline preload="none"
               src="/assets/web/voxkart/full-throttle.mp4" poster="/assets/web/voxkart/full-throttle.jpg"
               aria-label="VoxKart · Full Throttle" aria-describedby="sprint-scene"></video>
@@ -245,77 +245,75 @@
   </section>
 
   <section id="leviathan" class="release dive" aria-labelledby="leviathan-title">
-    <div class="shell release-in">
-      <div class="release-copy">
-        <p class="label"><span class="catno">VGS-002</span> Deep-sea pinball</p>
-        <h2 id="leviathan-title">Leviathan: Pinball Dive FPS</h2>
-        <p class="lede">Light the lanes to wake a sea monster. Follow the ball into the vortex and fight in first person from inside a battle suit.</p>
-        <div class="edition">
-          <p class="stamp"><time datetime="2026-11-03">November 3, 2026</time> &middot; iPhone and iPad</p>
-          <h3>Version 2.0 is out now</h3>
-          <p>Take on 26 sea monsters across 26 dives with six weapons and four shields. Play upright or sideways, with a new soundtrack for the battles.</p>
-          <div class="stores">
-            <a class="store" href="https://apps.apple.com/us/app/leviathan-pinball-dive-fps/id6816285861" aria-label="Download Leviathan on the App Store" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-              <span><small>Download on the</small>App Store</span>
+    <div class="shell release-copy showcase">
+      <p class="label"><span class="catno">VGS-002</span> Deep-sea pinball</p>
+      <h2 id="leviathan-title">Leviathan: Pinball Dive FPS</h2>
+      <p class="lede">Light the lanes, chase the ball into the vortex and step out of its shell in a battle suit.</p>
+      <section id="leviathan-gameplay" aria-labelledby="dive-clips-title">
+        <div class="reel-header">
+          <h3 class="label" id="dive-clips-title">2.1 gameplay preview</h3>
+          <a href="#leviathan-stores">Get the game <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="reel" data-title="Leviathan 2.1">
+          <video id="leviathan-player" width="1024" height="576" controls muted playsinline preload="none"
+              src="/assets/web/leviathan/stormwing.mp4" poster="/assets/web/leviathan/stormwing.jpg"
+              aria-label="Leviathan 2.1 · Stormwing" aria-describedby="stormwing-scene"></video>
+          <div class="clips">
+            <a href="/assets/web/leviathan/stormwing.mp4" aria-controls="leviathan-player" aria-current="true">
+              <span class="still"><img src="/assets/web/leviathan/stormwing.jpg" width="1024" height="576" loading="lazy" alt=""><span>0:36</span></span>
+              <span><strong>Stormwing</strong><span id="stormwing-scene">Storm Shelf</span></span>
+            </a>
+            <a href="/assets/web/leviathan/bellmaw.mp4" aria-controls="leviathan-player">
+              <span class="still"><img src="/assets/web/leviathan/bellmaw.jpg" width="1024" height="576" loading="lazy" alt=""><span>0:30</span></span>
+              <span><strong>Bellmaw</strong><span id="bellmaw-scene">The Drowned Chapel</span></span>
+            </a>
+            <a href="/assets/web/leviathan/mosasaur.mp4" aria-controls="leviathan-player">
+              <span class="still"><img src="/assets/web/leviathan/mosasaur.jpg" width="1024" height="576" loading="lazy" alt=""><span>0:28</span></span>
+              <span><strong>The Mosasaur</strong><span id="mosasaur-scene">Primordial Sea</span></span>
+            </a>
+            <a href="/assets/web/leviathan/longshanks.mp4" aria-controls="leviathan-player">
+              <span class="still"><img src="/assets/web/leviathan/longshanks.jpg" width="1024" height="576" loading="lazy" alt=""><span>0:35</span></span>
+              <span><strong>Longshanks</strong><span id="longshanks-scene">Brine Pool</span></span>
             </a>
           </div>
-          <p class="fine">Free on iOS 15 or later. Plays offline in 13 languages.</p>
         </div>
-        <div class="edition">
-          <p class="stamp preview">In development</p>
-          <h3>Version 2.1 preview</h3>
-          <p>New rail cameras follow the ball into the vortex. Dodge Grimjaw’s charge, take cover behind breakable walls and switch weapons as the monster’s armor cracks.</p>
-          <p>Dive Ops adds a three-boss challenge and a Workshop for salvaged parts. Face Bellmaw in the Drowned Chapel and return to the Hadal Trench for a final showdown.</p>
+      </section>
+    </div>
+    <div class="shell release-in" id="leviathan-stores">
+      <div class="edition">
+        <p class="stamp preview">Version 2.1 &middot; In development</p>
+        <h3>From the rails to the fight</h3>
+        <p>Follow the ball down the rails as Stormwing gathers lightning over the table. Duck behind a wall, switch weapons and fire back before your cover breaks.</p>
+        <p>In Dive Ops, take on three bosses in a row and bring salvaged parts back to the Workshop.</p>
+      </div>
+      <div class="edition">
+        <p class="stamp">Available now &middot; iPhone and iPad</p>
+        <h3>Play version 2.0 free</h3>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/us/app/leviathan-pinball-dive-fps/id6816285861" aria-label="Download Leviathan on the App Store" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
         </div>
         <form class="notify" action="https://formsubmit.co/visionarygamingstudio@gmail.com" method="POST">
-            <label for="notify-email">Get an email when Leviathan launches on Android</label>
-            <div class="notify-row">
-              <input id="notify-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-              <button class="btn btn-lit" type="submit">Notify me</button>
-            </div>
-            <input type="hidden" name="list" value="LEVIATHAN Google Play">
-            <input type="hidden" name="_subject" value="LEVIATHAN Google Play list: new sign-up">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://visionarygamingstudio.com/?list=joined#leviathan">
-            <input type="hidden" name="_autoresponse" value="You're on the list. We'll send one email when LEVIATHAN is on Google Play, and nothing else. - Visionary Gaming Studio">
-            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="fine">One email at launch. We use your address only for this alert.</p>
-          </form>
-          <p class="joined" role="status" id="joined" hidden>You're on the list. We'll email you once, when LEVIATHAN is on Google Play.</p>
-      </div>
-      <div class="media">
-        <figure class="handset handset-tall">
-          <div class="handset-screen">
-            <video muted loop playsinline preload="none" controls poster="/assets/web/leviathan-dive-phone-poster.jpg"
-                aria-label="LEVIATHAN on a phone held upright: pinball on the Sunlit Reef table, the dive down into the board, then a first-person robot battle against the reef's villain">
-                <source src="/assets/web/leviathan-dive-phone.mp4" type="video/mp4">
-              </video>
+          <label for="notify-email">Get an email when Leviathan launches on Android</label>
+          <div class="notify-row">
+            <input id="notify-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+            <button class="btn btn-lit" type="submit">Notify me</button>
           </div>
-          <figcaption>Leviathan 2.0</figcaption>
-        </figure>
-        <div class="shots">
-            <p class="label">2.1 preview</p>
-            <div class="thumbs">
-              <a href="/assets/web/leviathan-21-storm.webp" aria-label="Enlarge Storm Shelf"><img width="800" height="450" src="/assets/web/leviathan-21-storm.webp" loading="lazy" alt="The pinball table lit by blue light beneath the storm"><span>Storm Shelf</span></a>
-              <a href="/assets/web/leviathan-21-dive.webp" aria-label="Enlarge The dive"><img width="800" height="450" src="/assets/web/leviathan-21-dive.webp" loading="lazy" alt="The robot pilot emerges from the green vortex"><span>The dive</span></a>
-              <a href="/assets/web/leviathan-21-chapel.webp" aria-label="Enlarge Bellmaw"><img width="800" height="450" src="/assets/web/leviathan-21-chapel.webp" loading="lazy" alt="Bellmaw lunges at the pilot in the Drowned Chapel"><span>Bellmaw</span></a>
-            </div>
-          </div>
+          <input type="hidden" name="list" value="LEVIATHAN Google Play">
+          <input type="hidden" name="_subject" value="LEVIATHAN Google Play list: new sign-up">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://visionarygamingstudio.com/?list=joined#leviathan">
+          <input type="hidden" name="_autoresponse" value="You're on the list. We'll send one email when LEVIATHAN is on Google Play, and nothing else. - Visionary Gaming Studio">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="fine">One email at launch. We use your address only for this alert.</p>
+        </form>
+        <p class="joined" role="status" id="joined" hidden>You're on the list. We'll email you once, when LEVIATHAN is on Google Play.</p>
       </div>
     </div>
   </section>
-
-  <dialog class="viewer" aria-label="Gameplay screenshots">
-    <div class="viewer-bar">
-      <span id="shot-name" aria-live="polite"></span>
-      <button type="button" aria-label="Previous screenshot" data-step="-1">←</button>
-      <button type="button" aria-label="Next screenshot" data-step="1">→</button>
-      <button type="button" aria-label="Close screenshot" autofocus>×</button>
-    </div>
-    <img alt="">
-  </dialog>
 
   <section id="studio" class="studio" aria-labelledby="studio-title">
     <div class="shell studio-in">
@@ -358,7 +356,7 @@
           <li><a href="#voxkart-gameplay">VoxKart gameplay videos</a><span>Four clips, 720p</span></li>
           <li><a href="/assets/web/leviathan-icon-1024.png" download>LEVIATHAN app icon</a><span>PNG, 1024 &times; 1024</span></li>
           <li><a href="/assets/web/leviathan-keyart.jpg" download>LEVIATHAN key art</a><span>JPG, 1024 &times; 500</span></li>
-          <li><a href="https://apps.apple.com/us/app/leviathan-pinball-dive-fps/id6816285861">LEVIATHAN screenshots</a><span>On the App Store</span></li>
+          <li><a href="#leviathan-gameplay">Leviathan 2.1 gameplay</a><span>Four preview clips</span></li>
         </ul>
         <p class="follow"><a href="https://www.youtube.com/channel/UCWjUcwF-49zWNMt8-PW7FOQ" target="_blank" rel="noopener">Follow development on YouTube</a></p>
       </div>
@@ -377,6 +375,6 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=3" defer></script>
+<script src="/js/site.js?v=4" defer></script>
 </body>
 </html>
