@@ -214,7 +214,10 @@ h3 { font: 600 1.06rem/1.35 var(--sans); color: var(--silver); margin: 0 0 6px; 
 }
 .release-copy > .label { color: var(--game); }
 .release-copy h2 { font-size: clamp(1.8rem, 3.1vw, 2.52rem); }
-.showcase { margin-bottom: clamp(16px, 3vw, 40px); }
+.showcase { margin-bottom: clamp(24px, 3vw, 40px); }
+#voxkart-stores { align-items: stretch; }
+#voxkart-stores .edition { display: flex; flex-direction: column; margin: 0; }
+#voxkart-stores .stores { margin-top: auto; }
 .showcase .lede { max-width: none; text-wrap: balance; }
 .reel-header {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
