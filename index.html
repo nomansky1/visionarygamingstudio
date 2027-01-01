@@ -130,7 +130,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Rajdhani:wght@500;600;700&display=swap">
 <link rel="preload" as="image" href="/assets/web/vgs-logo.webp">
-<link rel="stylesheet" href="/css/site.css?v=5">
+<link rel="stylesheet" href="/css/site.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -159,12 +159,12 @@
         <p class="lede">Race friends in VoxKart on Steam. Play both VoxKart and Leviathan free on mobile.</p>
       </div>
       <nav class="shelf" aria-label="Game releases">
-        <a href="#voxkart" class="sleeve kart" aria-label="VoxKart releases for Windows, iOS and Android">
+        <a href="#voxkart" class="sleeve kart" aria-label="VoxKart gameplay and releases for Windows, iOS and Android">
           <span class="spine">VGS-001</span>
           <img class="cover" src="/assets/web/voxkart-boost.jpg" width="600" height="338" alt="">
           <img class="wordmark" src="/assets/web/voxkart-logo.webp" width="560" height="341" alt="VoxKart: Combat Circuit Racing">
           <span class="formats">Steam Early Access &middot; iOS &middot; Android</span>
-          <span aria-hidden="true" class="jump">↘</span>
+          <span aria-hidden="true" class="watch">Gameplay</span>
         </a>
         <a href="#leviathan" class="sleeve dive" aria-label="Leviathan 2.0 for iOS and version 2.1 preview">
           <span class="spine">VGS-002</span>
@@ -178,11 +178,42 @@
   </section>
 
   <section id="voxkart" class="release kart" aria-labelledby="voxkart-title">
-    <div class="shell release-in">
+    <div class="shell release-copy showcase">
+      <p class="label"><span class="catno">VGS-001</span> Combat racing</p>
+      <h2 id="voxkart-title">VoxKart: Combat Circuit Racing</h2>
+      <p class="lede">Pick one of 55 voxel cars, drift to charge your boost and knock the bodywork off your rivals block by block.</p>
+      <section id="voxkart-gameplay" aria-labelledby="clips-title">
+        <div class="reel-header">
+          <h3 class="label" id="clips-title">Gameplay videos</h3>
+          <a href="#voxkart-stores">Get VoxKart <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="reel">
+          <video id="voxkart-player" width="1280" height="720" controls muted playsinline preload="none"
+              src="/assets/web/voxkart/full-throttle.mp4" poster="/assets/web/voxkart/full-throttle.jpg"
+              aria-label="VoxKart · Full Throttle" aria-describedby="sprint-scene"></video>
+          <div class="clips">
+            <a href="/assets/web/voxkart/full-throttle.mp4" aria-controls="voxkart-player" aria-current="true">
+              <span class="still"><img src="/assets/web/voxkart/full-throttle.jpg" width="1280" height="720" loading="lazy" alt=""><span>0:30</span></span>
+              <span><strong>Full Throttle</strong><span id="sprint-scene">Boost to the finish</span></span>
+            </a>
+            <a href="/assets/web/voxkart/air-strikes.mp4" aria-controls="voxkart-player">
+              <span class="still"><img src="/assets/web/voxkart/air-strikes.jpg" width="1280" height="720" loading="lazy" alt=""><span>0:17</span></span>
+              <span><strong>Air Strikes</strong><span id="air-scene">Curve shots midair</span></span>
+            </a>
+            <a href="/assets/web/voxkart/city-pursuit.mp4" aria-controls="voxkart-player">
+              <span class="still"><img src="/assets/web/voxkart/city-pursuit.jpg" width="1280" height="720" loading="lazy" alt=""><span>0:26</span></span>
+              <span><strong>City Pursuit</strong><span id="chase-scene">Dodge traffic downtown</span></span>
+            </a>
+            <a href="/assets/web/voxkart/last-stand.mp4" aria-controls="voxkart-player">
+              <span class="still"><img src="/assets/web/voxkart/last-stand.jpg" width="1280" height="720" loading="lazy" alt=""><span>0:15</span></span>
+              <span><strong>Last Stand</strong><span id="arena-scene">Survive the arena</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="shell release-in" id="voxkart-stores">
       <div class="release-copy">
-        <p class="label"><span class="catno">VGS-001</span> Combat racing</p>
-        <h2 id="voxkart-title">VoxKart: Combat Circuit Racing</h2>
-        <p class="lede">Pick one of 55 voxel cars, drift to charge your boost and knock the bodywork off your rivals block by block.</p>
         <div class="edition">
           <p class="stamp"><time datetime="2026-12-31">December 31, 2026</time> &middot; Windows</p>
           <h3>Steam Early Access &middot; Version 1.0.24</h3>
@@ -367,6 +398,6 @@
   </div>
 </footer>
 
-<script src="/js/site.js?v=2" defer></script>
+<script src="/js/site.js?v=3" defer></script>
 </body>
 </html>

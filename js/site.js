@@ -50,20 +50,62 @@
     }
   }
 
-  // Start a preview only when visible. Keep the native controls and respect manual pauses.
-  if (!still && 'IntersectionObserver' in window) {
-    document.querySelectorAll('.handset video').forEach(function (video) {
-      var resume = true;
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.intersectionRatio >= 0.25) {
-            if (resume && video.paused) video.play().catch(function () {});
-          } else if (video.played.length) {
-            resume = !video.paused;
-            video.pause();
-          }
+  // Links still open the movies directly if scripting is unavailable.
+  var player = document.getElementById('voxkart-player');
+  if (player) {
+    var clips = document.querySelectorAll('.clips a');
+    clips.forEach(function (clip) {
+      clip.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (player.src !== clip.href) {
+          clips.forEach(function (link) { link.removeAttribute('aria-current'); });
+          clip.setAttribute('aria-current', 'true');
+          player.setAttribute('aria-label', 'VoxKart · ' + clip.querySelector('strong').textContent);
+          player.setAttribute('aria-describedby', clip.querySelector('[id]').id);
+          player.poster = clip.querySelector('img').src;
+          player.src = clip.href;
+        }
+        player.play().catch(function () {});
+        player.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      });
+    });
+  }
+
+  // Wait for scrolling to settle and play one silent preview at a time.
+  if ('IntersectionObserver' in window) {
+    var autoplay = !still && !(navigator.connection && navigator.connection.saveData);
+    var previews = Array.from(document.querySelectorAll('.handset video, #voxkart-player'));
+    var visible = new Set(), paused = new Set(), timer;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.intersectionRatio >= 0.5) {
+          visible.add(video);
+        } else if (visible.delete(video)) video.pause();
+      });
+      clearTimeout(timer);
+      if (!autoplay) return;
+      timer = setTimeout(function () {
+        if (previews.some(function (v) { return !v.paused; })) return;
+        var next = previews.find(function (v) {
+          return visible.has(v) && !paused.has(v) && v.muted && !v.ended;
         });
-      }, { threshold: 0.25 }).observe(video);
+        if (next) next.play().catch(function () {});
+      }, 300);
+    }, { threshold: 0.5 });
+    previews.forEach(function (video) {
+      observer.observe(video);
+      video.addEventListener('pause', function () {
+        if (visible.has(video) && video.paused) paused.add(video);
+      });
+      video.addEventListener('play', function () {
+        if (video.paused) return;
+        paused.delete(video);
+        previews.forEach(function (other) {
+          if (other !== video && !other.paused) other.pause();
+        });
+      });
     });
   }
 
